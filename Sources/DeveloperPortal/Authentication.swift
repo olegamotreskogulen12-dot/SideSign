@@ -319,11 +319,13 @@ public extension DeveloperPortal {
 
         let headers: [String: String] = [
             "Content-Type": "text/x-xml-plist",
+            "X-Apple-Client-App-Name": "SideStore",
+            "X-Apple-I-Client-Bundle-Id": "com.SideStore.SideStore",
             "X-MMe-Client-Info": anisetteData.clientInfo,
             "Accept": "*/*",
             "User-Agent": h.grandSlam.userAgent,
             "Connection": "close"
-        ]
+            ]
         headers.forEach { request.setValue($1, forHTTPHeaderField: $0) }
 
         if let allHeaders = request.allHTTPHeaderFields {
